@@ -1,6 +1,6 @@
 # fable. — Multi-agent roleplay application
 
-A text-only application where users create scenarios, publish them, discover stories and continue private saved playthroughs. A FastAPI backend coordinates three Python agents through PostgreSQL and NATS. The React frontend supports responsive authoring, streaming chat.
+A text-only application where users create scenarios, publish them, discover stories and continue private saved playthroughs. A FastAPI backend coordinates three Python agents through PostgreSQL and NATS. The React frontend has a dark purple interface, separate Discover and Search pages, responsive authoring, streaming chat and saved-story continuation.
 
 ## Contents
 
@@ -277,6 +277,8 @@ Keyword publication visibility is immediate. Semantic indexing is asynchronous: 
 See [DISCOVERY_GUIDE.md](frontend/DISCOVERY_GUIDE.md) for taxonomy SQL operations and [SEMANTIC_SEARCH.md](frontend/SEMANTIC_SEARCH.md) for indexing, endpoints, pagination and operational limits.
 
 ## API and frontend development
+
+The frontend now uses hash-based page routes (`#/discover`, `#/search`, `#/stories`, `#/studio`). Search criteria are included in the URL, so refresh and browser Back/Forward restore the search. Typing does not issue embedding requests; submitting an idea does. Dark is the default for new visitors, with Light and System choices still available. See [frontend/README.md](frontend/README.md) for the current UI and checks.
 
 Use `/docs` and `/openapi.json` for exact schemas. Main routes include:
 

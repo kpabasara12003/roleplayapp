@@ -334,6 +334,7 @@
     const { state, actions, selectors } = useConvStore();
 
     const [conversation, setConversation] = useState(null);
+    const [detailsOpen,setDetailsOpen]=useState(false);
     const [loading, setLoading]           = useState(true);
     const [error, setError]               = useState(null);
     const [historyLoading, setHistoryLoading] = useState(false);
@@ -839,14 +840,16 @@
           React.createElement('div', { className: 'chat-sidebar-title' }, conversation?.title || 'Story'),
           React.createElement(
             'div',
-            { style: { display: 'flex', gap: '4px', marginTop: '8px' } },
-            React.createElement('button', { className: 'btn-ghost btn-sm', onClick: () => onNavigate('SavedStories') }, '← Stories')
-          )
+            { className:'chat-sidebar-actions' },
+            React.createElement('button', { className: 'btn-ghost btn-sm', onClick: () => onNavigate('SavedStories') }, 'Your stories'),
+            React.createElement('button',{className:'btn-secondary btn-sm story-details-trigger',onClick:()=>setDetailsOpen(true)},'Story details'),
+            React.createElement(window.RPComponents.ThemeSwitch)
+          ),
+          React.createElement(WsStatusBar, { status: wsStatus, reconnectIn: wsReconnectIn })
         ),
         React.createElement(
           'div',
           { className: 'chat-sidebar-body' },
-          React.createElement(WsStatusBar, { status: wsStatus, reconnectIn: wsReconnectIn }),
           conversation?.parent_conversation_id && React.createElement(
             'div',
             null,
@@ -861,7 +864,7 @@
               'View parent story'
             )
           ),
-          error && React.createElement(ErrorBanner, { error, onDismiss: () => setError(null) })
+          null
         )
       ),
 
@@ -869,6 +872,7 @@
       React.createElement(
         'div',
         { className: 'chat-main' },
+        error&&React.createElement(ErrorBanner,{error,onDismiss:()=>setError(null)}),
 
         // Messages
         React.createElement(
@@ -938,6 +942,7 @@
             { className: 'composer-row' },
             React.createElement('textarea', {
               className: 'composer-textarea',
+              'aria-label':'Your message',
               value: composerText,
               onChange: e => setComposerText(e.target.value),
               onKeyDown: handleComposerKeyDown,
@@ -969,6 +974,7 @@
       React.createElement(StatePanel, { gameState, conversationId, onNavigate }),
 
       // ---- Modals ----
+      detailsOpen&&React.createElement(Modal,{title:'Story details',onClose:()=>setDetailsOpen(false)},React.createElement(StatePanel,{gameState,conversationId,onNavigate})),
       forkModal && React.createElement(ForkModal, {
         message: forkModal,
         onConfirm: (opts) => handleFork(forkModal, opts),

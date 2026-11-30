@@ -13,6 +13,7 @@
       React.createElement('select',{'aria-label':'Appearance',value:theme,onChange:e=>window.RPTheme.setChoice(e.target.value)},
         React.createElement('option',{value:'light'},'Light'),React.createElement('option',{value:'dark'},'Dark'),React.createElement('option',{value:'system'},'System')));
   }
+  window.RPComponents.ThemeSwitch=ThemeSwitch;
   function Root() {
     return React.createElement(
       ConversationStoreProvider,
@@ -20,7 +21,7 @@
       React.createElement(
         ToastProvider,
         null,
-        React.createElement(React.Fragment,null,React.createElement(ThemeSwitch),React.createElement(App, null))
+        React.createElement(App, null)
       )
     );
   }

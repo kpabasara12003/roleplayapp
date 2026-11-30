@@ -3,9 +3,9 @@
   const key = 'fable_theme';
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   const listeners = new Set();
-  let choice = 'system';
-  try { choice = localStorage.getItem(key) || 'system'; } catch (_) {}
-  if (!['light', 'dark', 'system'].includes(choice)) choice = 'system';
+  let choice = 'dark';
+  try { choice = localStorage.getItem(key) || 'dark'; } catch (_) {}
+  if (!['light', 'dark', 'system'].includes(choice)) choice = 'dark';
   function apply() {
     document.documentElement.dataset.theme = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
     listeners.forEach(listener => listener(choice));
@@ -23,7 +23,7 @@
   media.addEventListener('change', apply);
   window.addEventListener('storage', event => {
     if (event.key === key) {
-      choice = ['light', 'dark', 'system'].includes(event.newValue) ? event.newValue : 'system';
+      choice = ['light', 'dark', 'system'].includes(event.newValue) ? event.newValue : 'dark';
       apply();
     }
   });
